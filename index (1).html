@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Skills Test - Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Internal CSS for custom styling */
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Glassmorphism Card */
+        .registration-card {
+            background: rgba(43, 140, 153, 0.6); 
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: white;
+            margin: 0 auto 20px;
+            display: block;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover; /* Ensures image fills the circle without stretching */
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-upload { background-color: #00d2ff; color: white; }
+        .btn-create { background-color: #00d2ff; color: white; font-weight: bold; }
+        .btn-cancel { background-color: white; color: #333; }
+
+        footer {
+            font-size: 0.9rem;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Home</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#">Contact</a>
+                <a class="nav-link" href="#">Schedule</a>
+                <a class="nav-link" href="#">Help</a>
+                <a class="nav-link btn btn-outline-info ms-lg-3 px-3" href="#">Book Now</a>
+                <a class="nav-link btn btn-primary ms-lg-2 px-3" href="#">Create Account</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 registration-card">
+                <div class="row">
+                    <div class="col-md-5 text-center border-md-end border-info">
+                        <img src="https://via.placeholder.com/150" alt="Profile" class="profile-pic" id="preview">
+                        <div class="mb-3">
+                            <input class="form-control form-control-sm d-none" type="file" id="formFile" accept="image/*">
+                        </div>
+                        <button class="btn btn-upload w-100" onclick="document.getElementById('formFile').click()">Choose Photo</button>
+                        <p class="small mt-2">Click button to upload your profile picture.</p>
+                    </div>
+
+                    <div class="col-md-7 ps-md-4">
+                        <h2 class="display-6">REGISTRATION</h2>
+                        <details class="mb-3">
+                            <summary class="text-info" style="cursor: pointer;">Instructions</summary>
+                            <p class="small">Please fill out all required fields with accurate information. Once completed, review your details and click Submit.</p>
+                        </details>
+
+                        <div class="row g-2 mb-2">
+                            <div class="col-md-6">
+                                <label class="small">First Name</label>
+                                <input type="text" class="form-control" id="fname" placeholder="First Name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small">Last Name</label>
+                                <input type="text" class="form-control" id="lname" placeholder="Last Name">
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-2">
+                            <div class="col-md-4">
+                                <label class="small">Age</label>
+                                <input type="number" class="form-control" id="age" placeholder="0">
+                            </div>
+                            <div class="col-md-8">
+                                <label class="small">Contact Number</label>
+                                <input type="text" class="form-control" id="contact" placeholder="Phone Number">
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="small">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="email@example.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small">Password</label>
+                            <input type="password" class="form-control" placeholder="********">
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="terms">
+                            <label class="form-check-label small" for="terms">
+                                I accept the <a href="#" class="text-info">Terms of Use and Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button class="btn btn-create w-100 mb-2" onclick="processRegistration()">Create my account</button>
+                        <button class="btn btn-cancel w-100" onclick="location.reload()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Hanzo Rui Del Rosario|9- Sapphire © 2026
+    </footer>
+
+    <script>
+        // --- 1. IMAGE PREVIEW LOGIC ---
+        const fileInput = document.getElementById('formFile');
+        const previewImg = document.getElementById('preview');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Update the image source to the selected file
+                    previewImg.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // --- 2. REGISTRATION LOGIC ---
+        function processRegistration() {
+            // Gather input data
+            let firstName = document.getElementById('fname').value;
+            let age = document.getElementById('age').value;
+            let isAgreed = document.getElementById('terms').checked;
+
+            // Logic to determine if account can be created
+            if (firstName.trim() === "" || age === "") {
+                alert("Please fill in your name and age.");
+            } else if (!isAgreed) {
+                alert("You must agree to the terms first!");
+            } else {
+                // Calculation for retirement age
+                let yearsToSixty = 60 - Number(age); 
+                
+                let message = "Welcome, " + firstName + "! ";
+                message += "Account successfully created. \n\n";
+                
+                if(age < 18) {
+                    message += "Status: Minor Account Holder.";
+                } else {
+                    message += "You have " + yearsToSixty + " years until retirement age!";
+                }
+
+                alert(message);
+                console.log("Registration Task Executed for: " + firstName);
+            }
+        }
+    </script>
+
+</body>
+</html>
